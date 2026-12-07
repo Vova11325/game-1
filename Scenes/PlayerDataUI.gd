@@ -1,5 +1,5 @@
 extends HBoxContainer
-
+#ВСЁ ЭТО ДЛЯ ПОВЫШЕНИЯ УРОВНЯ
 signal select_pressed(index: int)
 signal delete_pressed(index: int)
 

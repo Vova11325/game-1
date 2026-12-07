@@ -2,6 +2,8 @@ class_name PlayerData
 extends Resource
 
 @export var name: String = "Игрок"
+@export var race: String = ""
+@export var character_class: String = ""
 @export var skin_path: String = "res://face.png"
 
 @export var level: int = 1

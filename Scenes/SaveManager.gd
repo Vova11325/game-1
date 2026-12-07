@@ -8,35 +8,50 @@ func load_all_players() -> Array[PlayerData]:
 	var path = SAVE_DIR + SAVE_FILE
 	if not FileAccess.file_exists(path):
 		return []
+
 	var file = FileAccess.open(path, FileAccess.READ)
 	if not file:
 		print("Ошибка открытия файла: ", path)
 		return []
+
 	var data = file.get_var()
 	file.close()
+
+	# Приводим к Array[PlayerData] с проверкой типов.
+	# Это отсеивает старые сохранения (EncodedObjectAsID) и битые записи.
+	var result: Array[PlayerData] = []
 	if data is Array:
-		return data
-	return []
+		for p in data:
+			if p is PlayerData:
+				result.append(p)
+			else:
+				print("Пропущен битый элемент сохранения: ", p)
+	return result
 
 # Сохраняет список персонажей
 func save_all_players(players: Array[PlayerData]):
 	var path = SAVE_DIR + SAVE_FILE
+
 	# Открываем корневую папку user://
 	var dir = DirAccess.open("user://")
 	if not dir:
 		print("Не удалось открыть папку user://")
 		return
+
 	# Проверяем, существует ли папка saves
 	if not dir.dir_exists("saves"):
 		var err = dir.make_dir("saves")
 		if err != OK:
 			print("Ошибка создания папки saves: ", err)
 			return
+
 	var file = FileAccess.open(path, FileAccess.WRITE)
 	if not file:
 		print("Не удалось создать файл: ", path)
 		return
-	file.store_var(players)
+
+	# full_objects = true — иначе PlayerData сохраняются как EncodedObjectAsID
+	file.store_var(players, true)
 	file.close()
 
 # Добавляет нового персонажа
