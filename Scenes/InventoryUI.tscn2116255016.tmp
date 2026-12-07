@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bhbmkalcvdhbp"]
+
+[ext_resource type="Script" uid="uid://c5xq65rit8qfp" path="res://Scenes/InventoryUI.gd" id="1_lm8dl"]
+[ext_resource type="Texture2D" uid="uid://cqtnpwwf3afyr" path="res://Заготовки/backpack.png" id="2_2xnty"]
+
+[node name="InventoryUi" type="Panel" unique_id=1576325357]
+offset_right = 400.0
+offset_bottom = 300.0
+script = ExtResource("1_lm8dl")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=282775529]
+layout_mode = 0
+offset_right = 314.0
+offset_bottom = 298.0
+
+[node name="CloseButton" type="TouchScreenButton" parent="." unique_id=1897266220]
+position = Vector2(317, 213)
+texture_normal = ExtResource("2_2xnty")

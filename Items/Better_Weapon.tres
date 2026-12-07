@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cg4t5l6et1if7"]
+
+[ext_resource type="Texture2D" uid="uid://ct8jtkwhmkg4i" path="res://Items/Better_weapon_image.png" id="1_22d72"]
+[ext_resource type="Script" uid="uid://y2nkcca1y04l" path="res://Items/Item.gd" id="1_vnggo"]
+
+[resource]
+script = ExtResource("1_vnggo")
+id = "Better_Weapon"
+name = "BetterWeapon"
+icon = ExtResource("1_22d72")
+stackable = false
+max_stack = 1
+description = "Улучшает урон на 1."
+metadata/_custom_type_script = "uid://y2nkcca1y04l"

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6dcu02u8hiff"]
+
+[ext_resource type="Script" uid="uid://byqj00fmmh6u4" path="res://Scenes/ShopSlot.gd" id="1_e33cg"]
+
+[node name="ShopSlot" type="Panel" unique_id=1915218351]
+z_index = 10
+script = ExtResource("1_e33cg")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=527147236]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PriceLabel" type="Label" parent="." unique_id=1616458353]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="BuyButton" type="Button" parent="." unique_id=1410180342]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d2xytcfronvsx"]
+
+[ext_resource type="Script" uid="uid://bdf1n0yogcg07" path="res://Scenes/MainMenu.gd" id="1_tt5f1"]
+[ext_resource type="Texture2D" uid="uid://bqmoo2gdpjj70" path="res://image181.png" id="2_8saeu"]
+[ext_resource type="Texture2D" uid="uid://bb88v0jwupp68" path="res://mm.jpg" id="2_ghw46"]
+[ext_resource type="Texture2D" uid="uid://c8c456a1hd0ql" path="res://image182.png" id="3_ghw46"]
+
+[node name="MainMenu" type="Control" unique_id=1998299583]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tt5f1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=681476047]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ghw46")
+
+[node name="PlayButton" type="TouchScreenButton" parent="." unique_id=970957692]
+position = Vector2(438, 358)
+texture_normal = ExtResource("2_8saeu")
+action = "Login_Play"
+
+[node name="QuitButton" type="TouchScreenButton" parent="." unique_id=1501318332]
+position = Vector2(437, 461)
+texture_normal = ExtResource("3_ghw46")
+
+[node name="NameInput" type="LineEdit" parent="." unique_id=2086082453]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 274.0
+offset_right = 754.0
+offset_bottom = 325.0
+alignment = 1

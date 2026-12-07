@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b3w1vkpdbts8k"]
+
+[sub_resource type="GDScript" id="GDScript_beu5a"]
+script/source = "extends Control
+
+@onready var play_button: Button = $VBoxContainer/PlayButton
+@onready var quit_button: Button = $VBoxContainer/QuitButton
+
+func _ready():
+	# Настройка размера кнопок для удобного касания пальцем
+	play_button.custom_minimum_size = Vector2(200, 80)
+	quit_button.custom_minimum_size = Vector2(200, 80)
+	
+	# Увеличиваем шрифт
+	play_button.add_theme_font_size_override(\"font_size\", 32)
+	quit_button.add_theme_font_size_override(\"font_size\", 32)
+	
+	# Подключаем сигналы
+	play_button.pressed.connect(_on_play_pressed)
+	quit_button.pressed.connect(_on_quit_pressed)
+
+func _on_play_pressed():
+	# Загружаем игровой уровень (указывайте свой путь)
+	GameManager.load_level(\"res://Scenes/Levels/GameLevel.tscn\")
+
+func _on_quit_pressed():
+	get_tree().quit()
+"
+
+[node name="Menu" type="Node2D" unique_id=155853252]
+script = SubResource("GDScript_beu5a")
+
+[node name="Control" type="Control" parent="." unique_id=705870114]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=978774336]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="play_button" type="TouchScreenButton" parent="." unique_id=820343737]
+
+[node name="settings_button" type="TouchScreenButton" parent="." unique_id=1776737630]
+
+[node name="quit_button" type="TouchScreenButton" parent="." unique_id=1647411049]

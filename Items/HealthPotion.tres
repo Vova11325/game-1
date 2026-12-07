@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b3t1r8tltjrw6"]
+
+[ext_resource type="Script" uid="uid://y2nkcca1y04l" path="res://Items/Item.gd" id="1_1ahqs"]
+[ext_resource type="Texture2D" uid="uid://den0fyhl1quge" path="res://Items/item_potion.jpg" id="1_p272r"]
+[ext_resource type="AudioStream" uid="uid://e1jomjktnhsr" path="res://sounds/drinking.ogg" id="3_c8b81"]
+
+[resource]
+script = ExtResource("1_1ahqs")
+id = "health_potion"
+name = "Зелье здоровья"
+icon = ExtResource("1_p272r")
+max_stack = 9
+description = "Восстанавливает 20 HP."
+use_sound = ExtResource("3_c8b81")
+metadata/_custom_type_script = "uid://y2nkcca1y04l"

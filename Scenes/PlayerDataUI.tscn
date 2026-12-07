@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b453lkf0t5r4o"]
+
+[ext_resource type="Script" uid="uid://chf6n1doieto7" path="res://Scenes/PlayerDataUI.gd" id="1_6cy7k"]
+
+[node name="PlayerDataUi" type="HBoxContainer" unique_id=1557985655]
+script = ExtResource("1_6cy7k")
+
+[node name="Label" type="Label" parent="." unique_id=113912377]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="." unique_id=1170448504]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=1342600149]
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="." unique_id=1884672786]
+layout_mode = 2

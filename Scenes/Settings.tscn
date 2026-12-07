@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://6jm4vjx0ueh2"]
+
+[node name="Control" type="Control" unique_id=992854184]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=580592625]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="master_slider" type="HSlider" parent="Panel" unique_id=393175934]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 16.0
+
+[node name="music_slider" type="HSlider" parent="Panel" unique_id=123249720]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 16.0
+
+[node name="sfx_slider" type="HSlider" parent="Panel" unique_id=641367631]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 16.0
+
+[node name="fullscreen_check" type="CheckBox" parent="Panel" unique_id=1597433529]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 24.0
+
+[node name="resolution_option" type="OptionButton" parent="Panel" unique_id=1365963547]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 20.0
+
+[node name="save_button" type="Button" parent="Panel" unique_id=1291170170]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="close_button" type="Button" parent="Panel" unique_id=2004306456]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

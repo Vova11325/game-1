@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bnk1y0qsdyu25"]
+
+[ext_resource type="Script" uid="uid://nynbcj30x0ba" path="res://NPC/BotPlayer.gd" id="1_r5xm4"]
+[ext_resource type="Texture2D" uid="uid://447lj7ybebaf" path="res://Заготовки/p6.png" id="2_h8y6k"]
+[ext_resource type="Texture2D" uid="uid://clqvgmjbjbfow" path="res://Заготовки/p2.png" id="2_vo0a3"]
+[ext_resource type="Texture2D" uid="uid://df5vmpurydnn5" path="res://Заготовки/p3.png" id="3_lp4h2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtl45"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0l4s"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vckf0"]
+size = Vector2(18, 18)
+
+[node name="BotTimmy" type="CharacterBody2D" unique_id=287873802]
+platform_wall_layers = 1
+script = ExtResource("1_r5xm4")
+shop_radius = 3.0
+sprites = Array[Texture2D]([ExtResource("2_vo0a3"), ExtResource("3_lp4h2"), ExtResource("2_h8y6k")])
+
+[node name="CollisionDetector" type="Area2D" parent="." unique_id=1845647665]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionDetector" unique_id=360406699]
+shape = SubResource("RectangleShape2D_vtl45")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1152209597]
+texture = ExtResource("2_h8y6k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=684922030]
+shape = SubResource("RectangleShape2D_u0l4s")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=523364028]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=387770029]
+shape = SubResource("RectangleShape2D_vckf0")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1816793424]
+volume_db = -40.0
+max_distance = 300.0

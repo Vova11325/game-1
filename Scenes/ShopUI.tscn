@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dbau8ll0oepyu"]
+
+[ext_resource type="Script" uid="uid://c43h62ydi2rc4" path="res://Scenes/ShopUI.gd" id="1_l044j"]
+[ext_resource type="Texture2D" uid="uid://ci6oicfgtys1s" path="res://image18910200 — копия.png" id="2_vovli"]
+[ext_resource type="Texture2D" uid="uid://dlobf646tnflo" path="res://Заготовки/zn2.png" id="3_4rje5"]
+
+[node name="ShopUi" type="Control" unique_id=1586111222]
+top_level = true
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_l044j")
+background_texture = ExtResource("2_vovli")
+close_button_texture = ExtResource("3_4rje5")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1128350583]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CloseButton" type="Button" parent="." unique_id=741183036]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+icon = ExtResource("3_4rje5")
+
+[node name="GoldLabel" type="Label" parent="." unique_id=107711997]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

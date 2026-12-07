@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bhbmkalcvdhbp"]
+
+[ext_resource type="Script" uid="uid://c5xq65rit8qfp" path="res://Scenes/InventoryUI.gd" id="1_lm8dl"]
+[ext_resource type="Texture2D" uid="uid://be8r8q0wko4xu" path="res://image18910200.png" id="2_2xnty"]
+
+[node name="InventoryUi" type="Panel" unique_id=1576325357]
+anchors_preset = -1
+offset_right = 64.0
+offset_bottom = 64.0
+script = ExtResource("1_lm8dl")
+panel_background = ExtResource("2_2xnty")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=282775529]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 107.0
+offset_bottom = 53.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1272217706]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -36.0
+offset_right = 383.0
+offset_bottom = 308.0
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_2xnty")

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dhgq2mohteo8l"]
+
+[ext_resource type="Script" uid="uid://ctxu3rkc5n7x0" path="res://Scenes/CreatePlayer.gd" id="1_qvxrw"]
+
+[node name="CreatePlayer" type="Control" unique_id=149461595]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_qvxrw")
+
+[node name="Label" type="Label" parent="." unique_id=1470195007]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="NameLine" type="LineEdit" parent="." unique_id=1098208161]
+layout_mode = 0
+offset_right = 68.5
+offset_bottom = 31.0
+
+[node name="Label2" type="Label" parent="." unique_id=1127754562]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SkinButtons" type="HBoxContainer" parent="." unique_id=415528939]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureButton" type="TextureButton" parent="SkinButtons" unique_id=884730781]
+layout_mode = 2
+
+[node name="TextureButton2" type="TextureButton" parent="SkinButtons" unique_id=2028662086]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=2004803210]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

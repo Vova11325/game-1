@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bidgr7o677xpu"]
+
+[ext_resource type="Script" uid="uid://7hg78ndq7rds" path="res://Scenes/shop.gd" id="1_iidq5"]
+[ext_resource type="Texture2D" uid="uid://bcwlf0drln37l" path="res://Заготовки/image1890.png" id="1_kjfcx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtl45"]
+size = Vector2(94, 49)
+
+[node name="Shop" type="Node2D" unique_id=1375173385]
+script = ExtResource("1_iidq5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=324057122]
+texture = ExtResource("1_kjfcx")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1852631457]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=527014559]
+z_index = 10
+position = Vector2(19, -14.5)
+shape = SubResource("RectangleShape2D_vtl45")
+
+[node name="Label" type="Label" parent="." unique_id=1314589615]
+offset_left = -18.0
+offset_top = -34.0
+offset_right = 24.0
+offset_bottom = -11.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "Купец"

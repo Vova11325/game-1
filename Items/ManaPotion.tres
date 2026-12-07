@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ml61hajw7rts"]
+
+[ext_resource type="Texture2D" uid="uid://ceoqddmbpa3c3" path="res://Items/item_mana_potion.jpg" id="1_d67i4"]
+[ext_resource type="Script" uid="uid://y2nkcca1y04l" path="res://Items/Item.gd" id="1_wbqy8"]
+[ext_resource type="AudioStream" uid="uid://e1jomjktnhsr" path="res://sounds/drinking.ogg" id="3_ml6s5"]
+
+[resource]
+script = ExtResource("1_wbqy8")
+id = "mana_potion"
+name = "Зелье маны"
+icon = ExtResource("1_d67i4")
+max_stack = 9
+description = "Восстанавливает 20 MP."
+use_sound = ExtResource("3_ml6s5")
+metadata/_custom_type_script = "uid://y2nkcca1y04l"
