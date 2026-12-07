@@ -113,11 +113,11 @@ func save_all_players(players: Array[PlayerData]) -> bool:
 	var serialized: Array[Dictionary] = []
 	for player in players:
 		serialized.append(_serialize(player))
-	var err = file.store_var({"version": SAVE_VERSION, "players": serialized})
+	var ok := file.store_var({"version": SAVE_VERSION, "players": serialized})
 	file.flush()
 	file.close()
-	if err != OK:
-		push_error("SaveManager: ошибка записи временного файла (код " + str(err) + ")")
+	if not ok:
+		push_error("SaveManager: не удалось записать временный файл сейва: " + tmp_path)
 		return false
 
 	# 2) Копируем текущий сейв в .bak
