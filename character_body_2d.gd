@@ -368,6 +368,30 @@ func level_up() -> void:
 		audio_player.stream = level_up_sound
 		audio_player.play()
 	# Сохраняем прогресс
+	_save_progress()
+
+# ------------------------------------------------------------
+# Сохранение прогресса
+# ------------------------------------------------------------
+func sync_to_data() -> void:
+	var data = GameManager.get_current_player()
+	if data == null:
+		return
+	data.level = level
+	data.current_xp = current_xp
+	data.xp_to_next_level = xp_to_next_level
+	data.gold = gold
+	data.strength = strength
+	data.agility = agility
+	data.intelligence = intelligence
+	data.skill_points = skill_points
+	data.max_health = max_health
+	data.max_mana = max_mana
+	data.weapon_damage = weapon_damage
+	data.armor = armor
+
+func _save_progress() -> void:
+	sync_to_data()
 	GameManager.save_current_player()
 
 # ------------------------------------------------------------
@@ -379,7 +403,7 @@ func increase_strength():
 		skill_points -= 1
 		_update_attack_damage()
 		UIManager._update_stats_panel()
-		GameManager.save_current_player()
+		_save_progress()
 		print("Сила увеличена! Теперь: ", strength)
 
 func increase_agility():
@@ -387,7 +411,7 @@ func increase_agility():
 		agility += 1
 		skill_points -= 1
 		UIManager._update_stats_panel()
-		GameManager.save_current_player()
+		_save_progress()
 		print("Ловкость увеличена! Теперь: ", agility)
 
 func increase_intelligence():
@@ -395,7 +419,7 @@ func increase_intelligence():
 		intelligence += 1
 		skill_points -= 1
 		UIManager._update_stats_panel()
-		GameManager.save_current_player()
+		_save_progress()
 		print("Интеллект увеличен! Теперь: ", intelligence)
 
 # ------------------------------------------------------------
@@ -405,7 +429,7 @@ func add_gold(amount: int) -> void:
 	gold += amount
 	print("Золото: ", gold)
 	UIManager.update_gold(gold)
-	GameManager.save_current_player()
+	_save_progress()
 
 # ------------------------------------------------------------
 # Добавление предмета в инвентарь
