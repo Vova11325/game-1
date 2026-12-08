@@ -151,17 +151,17 @@ func _create_stats_panel() -> Control:
 	hp_label.text = "HP: 100/100"
 	panel.add_child(hp_label)
 	
-	var mana_label = Label.new()
-	mana_label.name = "StatsMana"
-	mana_label.position = Vector2(10, 70)
-	mana_label.text = "Mana: 50/50"
-	panel.add_child(mana_label)
+	var stats_mana_label = Label.new()
+	stats_mana_label.name = "StatsMana"
+	stats_mana_label.position = Vector2(10, 70)
+	stats_mana_label.text = "Mana: 50/50"
+	panel.add_child(stats_mana_label)
 	
-	var xp_label = Label.new()
-	xp_label.name = "StatsXP"
-	xp_label.position = Vector2(10, 90)
-	xp_label.text = "XP: 0/100"
-	panel.add_child(xp_label)
+	var stats_xp_label = Label.new()
+	stats_xp_label.name = "StatsXP"
+	stats_xp_label.position = Vector2(10, 90)
+	stats_xp_label.text = "XP: 0/100"
+	panel.add_child(stats_xp_label)
 	
 	var gold_label = Label.new()
 	gold_label.name = "StatsGold"
@@ -401,25 +401,25 @@ func update_player_level(level: int):
 # ------------------------------------------------------------
 # Обновление полосок
 # ------------------------------------------------------------
-func update_health(current: int, max: int):
+func update_health(current: int, max_value: int):
 	if health_label:
-		health_label.text = "HP: " + str(current) + " / " + str(max)
+		health_label.text = "HP: " + str(current) + " / " + str(max_value)
 	if health_bar:
-		health_bar.max_value = max
+		health_bar.max_value = max_value
 		health_bar.value = current
 
-func update_mana(current: int, max: int):
+func update_mana(current: int, max_value: int):
 	if mana_label:
-		mana_label.text = "Mana: " + str(current) + " / " + str(max)
+		mana_label.text = "Mana: " + str(current) + " / " + str(max_value)
 	if mana_bar:
-		mana_bar.max_value = max
+		mana_bar.max_value = max_value
 		mana_bar.value = current
 
-func update_xp(current: int, max: int):
+func update_xp(current: int, max_value: int):
 	if xp_label:
-		xp_label.text = "XP: " + str(current) + " / " + str(max)
+		xp_label.text = "XP: " + str(current) + " / " + str(max_value)
 	if xp_bar:
-		xp_bar.max_value = max
+		xp_bar.max_value = max_value
 		xp_bar.value = current
 
 # ------------------------------------------------------------
