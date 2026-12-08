@@ -209,7 +209,13 @@ func _on_play_pressed(name_input: LineEdit):
 	data.character_class = selected_class
 
 	# 1) сохраняем нового персонажа на диск
-	SaveManager.add_player(data)
+	if not SaveManager.add_player(data):
+		name_input.text = ""
+		name_input.placeholder_text = "Имя занято или ошибка записи"
+		return
+
+	# Обновляем кэш персонажей после успешной записи
+	players = SaveManager.load_all_players()
 
 	# 2) убираем экран создания
 	_clear_creation_screen()
