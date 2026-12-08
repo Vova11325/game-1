@@ -59,14 +59,15 @@ func _update_ui():
 
 	# Обновляем ячейки
 	for child in grid.get_children():
+		grid.remove_child(child)
 		child.queue_free()
 	
 	var items = Inventory.items
 	for i in range(8):
 		var slot = slot_scene.instantiate()
-		slot.custom_minimum_size = Vector2(6, 6)
-		slot.size = Vector2(6, 6)
 		grid.add_child(slot)
+		# Размер задаём ПОСЛЕ add_child: _ready() слота выставляет 12x12
+		slot.custom_minimum_size = Vector2(26, 26)
 		if i < items.size():
 			slot.setup(items[i].item, items[i].count)
 		else:

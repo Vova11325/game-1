@@ -115,11 +115,8 @@ func _on_buy_pressed():
 
 	# Проверяем, хватает ли золота
 	if player.gold >= price:
-		# Списываем цену
-		player.gold -= price
-
-		# Обновляем отображение золота в HUD/инвентаре
-		UIManager.update_gold(player.gold)
+		# Списываем цену через add_gold: сам обновит HUD и сохранит прогресс.
+		player.add_gold(-price)
 
 		# Выдаём предмет игроку (quantity = 1)
 		player.add_item(item, 1)
