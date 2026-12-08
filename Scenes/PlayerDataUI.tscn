@@ -5,14 +5,18 @@
 [node name="PlayerDataUi" type="HBoxContainer" unique_id=1557985655]
 script = ExtResource("1_6cy7k")
 
-[node name="Label" type="Label" parent="." unique_id=113912377]
+[node name="NameLabel" type="Label" parent="." unique_id=113912377]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="." unique_id=1170448504]
+[node name="LevelLabel" type="Label" parent="." unique_id=1170448504]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="." unique_id=1342600149]
+[node name="SelectButton" type="Button" parent="." unique_id=1342600149]
 layout_mode = 2
+text = "Выбрать"
+custom_minimum_size = Vector2(90, 40)
 
-[node name="Button2" type="Button" parent="." unique_id=1884672786]
+[node name="DeleteButton" type="Button" parent="." unique_id=1884672786]
 layout_mode = 2
+text = "Удалить"
+custom_minimum_size = Vector2(90, 40)

@@ -14,6 +14,9 @@ var index: int
 func setup(p: PlayerData, idx: int):
 	player = p
 	index = idx
+	if name_label == null or level_label == null or select_button == null or delete_button == null:
+		push_error("PlayerDataUI: setup() вызван до add_child() — дочерние узлы ещё не готовы")
+		return
 	name_label.text = p.name
 	level_label.text = "Ур. " + str(p.level)
 	select_button.pressed.connect(_on_select)
