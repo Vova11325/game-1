@@ -1,34 +1,65 @@
 extends Panel
 
-var icon: TextureRect
-var count_label: Label
 var current_item: Item = null
-var _is_using: bool = false   # флаг блокировки
+var _is_using: bool = false
+
+@onready var _scene_icon: TextureRect = $Icon
+@onready var count_label: Label = $Count
+
+var item_icon: TextureRect
 
 func _ready():
-	custom_minimum_size = Vector2(12, 12)
-	size = Vector2(12, 12)
-	
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0.3, 0.3, 0.3, 0.8)
-	style.set_border_width_all(1)
-	style.border_color = Color.WHITE
-	style.border_color.a = 0.3
-	add_theme_stylebox_override("panel", style)
-	
-	icon = TextureRect.new()
-	icon.size = Vector2(22, 22)
-	icon.position = Vector2(2, 2)
-	icon.expand = true
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-	add_child(icon)
-	
-	count_label = Label.new()
-	count_label.position = Vector2(18, 12)
-	count_label.add_theme_font_size_override("font_size", 10)
-	add_child(count_label)
-	
+	# Сценовая текстура — уменьшенная копия арта панели, а не рамка слота
+	_scene_icon.visible = false
+	_scene_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# нашей рамки больше нет — рамки рисует арт; панель пустая
+	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+
+	item_icon = TextureRect.new()
+	item_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	item_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	item_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Zero propagated minimum: prevents GridContainer from inflating slot size beyond CELL
+	item_icon.custom_minimum_size = Vector2.ZERO
+	add_child(item_icon)
+	item_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	item_icon.offset_left = 6
+	item_icon.offset_top = 6
+	item_icon.offset_right = -6
+	item_icon.offset_bottom = -6
+
+	count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Zero propagated minimum (same reason as item_icon)
+	count_label.custom_minimum_size = Vector2.ZERO
+	count_label.add_theme_font_size_override("font_size", 16)
+	count_label.add_theme_color_override("font_color", Color.WHITE)
+	count_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	count_label.add_theme_constant_override("outline_size", 4)
+	count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	count_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	count_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	count_label.offset_left = 4
+	count_label.offset_top = 4
+	count_label.offset_right = -6
+	count_label.offset_bottom = -4
+
 	gui_input.connect(_on_gui_input)
+	resized.connect(queue_redraw)
+
+func setup(item: Item, count: int):
+	current_item = item
+	_is_using = false
+	if item and item.icon:
+		item_icon.texture = item.icon
+		item_icon.visible = true
+		count_label.text = str(count) if count > 1 else ""
+		count_label.visible = count > 1
+	else:
+		item_icon.texture = null
+		item_icon.visible = false
+		count_label.text = ""
+		count_label.visible = false
 
 func _on_gui_input(event: InputEvent):
 	if _is_using:
@@ -42,22 +73,5 @@ func _handle_use():
 	if _is_using or not current_item:
 		return
 	_is_using = true
+	# Защита от повторного срабатывания — в Inventory (слот пересоздаётся при обновлении)
 	Inventory.use_item(current_item)
-	# Разблокируем через 0.2 секунды (чтобы не было повторных срабатываний)
-	get_tree().create_timer(0.2).timeout.connect(func(): _is_using = false)
-
-func setup(item: Item, count: int):
-	current_item = item
-	_is_using = false   # сбрасываем блокировку при обновлении ячейки
-	if item and item.icon:
-		icon.texture = item.icon
-		icon.visible = true
-		if count > 1:
-			count_label.text = str(count)
-			count_label.visible = true
-		else:
-			count_label.text = ""
-			count_label.visible = false
-	else:
-		icon.visible = false
-		count_label.visible = false

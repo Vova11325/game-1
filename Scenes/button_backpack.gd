@@ -11,7 +11,7 @@ func _ready():
 		if scene:
 			inventory_ui = scene.instantiate()
 			inventory_ui.name = "InventoryUI"
-			get_tree().current_scene.add_child(inventory_ui)
+			get_tree().current_scene.add_child.call_deferred(inventory_ui)
 			print("InventoryUI создан программно")
 		else:
 			push_error("Не найден InventoryUI.tscn")

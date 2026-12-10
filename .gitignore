@@ -1,3 +1,5 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+_inventory_shot.png
+_art_check.png

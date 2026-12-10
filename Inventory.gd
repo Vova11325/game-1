@@ -3,6 +3,8 @@ extends Node
 signal inventory_updated
 
 var items: Array = []   # массив словарей { "item": Item, "count": int }
+const USE_COOLDOWN_MS := 200
+var _last_use_ms: int = 0
 var audio_player: AudioStreamPlayer2D
 func _ready():
 	# Создаём плеер (позиционный, будет привязан к игроку)
@@ -46,6 +48,10 @@ func clear():
 func use_item(item: Item):
 	if not item:
 		return
+	var now := Time.get_ticks_msec()
+	if now - _last_use_ms < USE_COOLDOWN_MS:
+		return
+	_last_use_ms = now
 	for i in range(items.size()):
 		var entry = items[i]
 		if entry.item == item:
