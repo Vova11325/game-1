@@ -208,17 +208,18 @@ func _deserialize(data: Dictionary) -> PlayerData:
 	player.weapon_damage = int(data.get("weapon_damage", 1))
 	player.armor = int(data.get("armor", 1))
 
-	# Миграция v2→v3: если ключа нет — стартовые зелья; если есть (даже пустой массив) — как есть, ничего не добавляем
-	if not data.has("inventory"):
-		player.inventory = [
-			{"id": "health_potion", "count": 2},
-			{"id": "mana_potion", "count": 2},
-		]
+	var inv: Array[Dictionary] = []
+	if data.has("inventory"):
+		var inv_raw = data.get("inventory")
+		if inv_raw is Array:
+			for e in inv_raw:
+				if e is Dictionary:
+					inv.append(e)
 	else:
-		var inv_data = data.get("inventory")
-		if inv_data is Array:
-			player.inventory.assign(inv_data)
-
+		# Миграция сейва v2: стартовые зелья
+		inv.append({"id": "health_potion", "count": 2})
+		inv.append({"id": "mana_potion", "count": 2})
+	player.inventory = inv
 	return player
 
 # ------------------------------------------------------------

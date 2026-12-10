@@ -214,10 +214,11 @@ func _on_play_pressed(name_input: LineEdit, play_btn: Button):
 	data.character_class = selected_class
 
 	# Стартовый инвентарь для нового персонажа (v3 формат: записи {id, count})
-	data.inventory = [
+	var start_inv: Array[Dictionary] = [
 		{"id": "health_potion", "count": 2},
 		{"id": "mana_potion", "count": 2},
 	]
+	data.inventory = start_inv
 
 	# 1) сохраняем нового персонажа на диск
 	if not SaveManager.add_player(data):

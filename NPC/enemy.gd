@@ -42,9 +42,17 @@ var start_position: Vector2
 @onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 # ------------------------------------------------------------
+# Базовые слои коллизий (запоминаются в _ready для корректного респавна)
+# ------------------------------------------------------------
+var _base_collision_layer: int = 0
+var _base_collision_mask: int = 0
+
+# ------------------------------------------------------------
 # _ready()
 # ------------------------------------------------------------
 func _ready():
+	_base_collision_layer = collision_layer
+	_base_collision_mask = collision_mask
 	if enemy_texture:
 		sprite.texture = enemy_texture
 	
@@ -218,9 +226,9 @@ func _respawn():
 	set_physics_process(true)
 	set_process(true)
 	show()
-	collision_layer = 2
-	collision_mask = 1
-	
+	collision_layer = _base_collision_layer
+	collision_mask = _base_collision_mask
+
 	var new_pos = GameManager.get_random_spawn_position("spawn_points_enemy", 30.0)
 	if new_pos != Vector2.ZERO:
 		global_position = new_pos

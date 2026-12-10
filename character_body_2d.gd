@@ -5,6 +5,7 @@ extends CharacterBody2D
 # ------------------------------------------------------------
 const SPEED = 100.0
 const JUMP_VELOCITY = -200.0
+const MAX_DODGE_CHANCE := 75
 
 # ------------------------------------------------------------
 # Ссылки на узлы
@@ -81,9 +82,17 @@ var enemies_in_range: Array = []
 var attack_timer: Timer
 
 # ------------------------------------------------------------
+# Базовые слои коллизий (запоминаются в _ready для корректного респавна)
+# ------------------------------------------------------------
+var _base_collision_layer: int = 0
+var _base_collision_mask: int = 0
+
+# ------------------------------------------------------------
 # _ready()
 # ------------------------------------------------------------
 func _ready():
+	_base_collision_layer = collision_layer
+	_base_collision_mask = collision_mask
 	# Загружаем данные персонажа
 	var data = GameManager.get_current_player()
 	if data:
@@ -171,6 +180,10 @@ func _ready():
 func _update_attack_damage():
 	attack_damage = strength + weapon_damage
 	UIManager._update_stats_panel()
+
+# Шанс уклонения (кап MAX_DODGE_CHANCE, чтобы ловкость >100 не делала игрока неуязвимым)
+func get_dodge_chance() -> int:
+	return mini(agility, MAX_DODGE_CHANCE)
 
 # ------------------------------------------------------------
 # _physics_process()
@@ -279,7 +292,7 @@ func _on_attack_timer_timeout():
 func take_damage(amount: int, attacker: Node = null) -> void:
 	if current_health <= 0:
 		return
-	if randf() * 100 < agility:
+	if randf() * 100 < get_dodge_chance():
 		show_floating_text_dodge()
 		print("Уворот! (Ловкость ", agility, "%)")
 		return
@@ -481,8 +494,8 @@ func _respawn_player():
 	set_process(true)
 	set_physics_process(true)
 	show()
-	collision_layer = 1
-	collision_mask = 1
+	collision_layer = _base_collision_layer
+	collision_mask = _base_collision_mask
 	if has_node("AttackArea"):
 		$AttackArea.monitoring = true
 		$AttackArea.monitorable = true

@@ -110,9 +110,13 @@ func use_item_index(index: int) -> void:
 	if item == null:
 		return
 	var i := index   # индекс найденной записи для remove_at (тело сохранено дословно, без цикла-поиска)
-	# Находим игрока
-	var player = get_tree().get_first_node_in_group("player")
-	if not player:
+	# Находим игрока (перебор с дискриминатором: у бота нет add_item, он в группе "player" для таргетинга/приветствий)
+	var player: Node = null
+	for p in get_tree().get_nodes_in_group("player"):
+		if is_instance_valid(p) and p.has_method("add_item"):
+			player = p
+			break
+	if player == null:
 		print("Игрок не найден")
 		return
 

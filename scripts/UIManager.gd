@@ -323,7 +323,8 @@ func _update_stats_panel():
 				"StatsArmor":
 					child.text = "Броня: " + str(player.armor)
 				"StatsDodge":
-					child.text = "Уклонение: " + str(player.agility) + "%"
+					var dodge = player.get_dodge_chance() if player.has_method("get_dodge_chance") else player.agility
+					child.text = "Уклонение: " + str(dodge) + "%"
 				"StatsStrength":
 					child.text = "Сила: " + str(player.strength)
 				"StatsAgility":
