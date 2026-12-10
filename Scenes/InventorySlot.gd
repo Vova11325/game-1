@@ -1,7 +1,6 @@
 extends Panel
 
 var current_item: Item = null
-var _is_using: bool = false
 var entry_index: int = -1   # индекс записи Inventory, по которой тапнули (для use_item_index)
 
 @onready var _scene_icon: TextureRect = $Icon
@@ -51,7 +50,6 @@ func _ready():
 func setup(item: Item, count: int, index: int = -1):
 	entry_index = index
 	current_item = item
-	_is_using = false
 	if item and item.icon:
 		item_icon.texture = item.icon
 		item_icon.visible = true
@@ -64,16 +62,12 @@ func setup(item: Item, count: int, index: int = -1):
 		count_label.visible = false
 
 func _on_gui_input(event: InputEvent):
-	if _is_using:
-		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_handle_use()
 	elif event is InputEventScreenTouch and event.pressed:
 		_handle_use()
 
 func _handle_use():
-	if _is_using or not current_item:
+	if not current_item:
 		return
-	_is_using = true
-	# Защита от повторного срабатывания — в Inventory (слот пересоздаётся при обновлении)
-	Inventory.use_item_index(entry_index)   # бьём ровно по той записи, что отображается в этом слоте
+	Inventory.use_item_index(entry_index)   # бьём ровно по той записи, что отображается в этом слоте; защита от дублей — глобальный USE_COOLDOWN_MS в Inventory.gd
