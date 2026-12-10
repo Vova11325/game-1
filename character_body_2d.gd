@@ -432,6 +432,15 @@ func add_gold(amount: int) -> void:
 	_save_progress()
 
 # ------------------------------------------------------------
+# Экипировка оружия (с сохранением)
+# ------------------------------------------------------------
+func equip_weapon(bonus: int) -> void:
+	weapon_damage += bonus
+	_update_attack_damage()
+	UIManager._update_stats_panel()
+	_save_progress()
+
+# ------------------------------------------------------------
 # Добавление предмета в инвентарь
 # ------------------------------------------------------------
 func add_item(item: Item, count: int = 1) -> bool:

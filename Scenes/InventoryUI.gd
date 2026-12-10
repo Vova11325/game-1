@@ -85,9 +85,9 @@ func _update_ui():
 		slot.custom_minimum_size = CELL
 		slot.size = CELL
 		if i < items.size():
-			slot.setup(items[i].item, items[i].count)
+			slot.setup(items[i].item, items[i].count, i)   # индекс записи для use_item_index (тап бьёт по этой записи)
 		else:
-			slot.setup(null, 0)
+			slot.setup(null, 0, -1)
 
 	grid.size = _grid_size()
 	grid.queue_sort()

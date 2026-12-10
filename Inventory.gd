@@ -13,79 +13,108 @@ func _ready():
 	audio_player.attenuation = 1.0
 	add_child(audio_player)
 func add_item(item: Item, count: int = 1) -> bool:
-	if not item:
+	if item == null or count <= 0:
 		return false
+	var remaining := count
 	if item.stackable:
 		for entry in items:
-			if entry.item == item:
-				entry.count += count
-				inventory_updated.emit()
-				return true
-	items.append({ "item": item, "count": count })
+			if entry.item == item and entry.count < item.max_stack:
+				var take: int = mini(item.max_stack - entry.count, remaining)
+				entry.count += take
+				remaining -= take
+				if remaining <= 0:
+					break
+	while remaining > 0:
+		var cap: int = maxi(1, item.max_stack) if item.stackable else 1
+		var take_new: int = mini(cap, remaining)
+		items.append({"item": item, "count": take_new})
+		remaining -= take_new
 	inventory_updated.emit()
 	return true
 
 func remove_item(item: Item, count: int = 1) -> bool:
-	for i in range(items.size()):
-		var entry = items[i]
-		if entry.item == item:
-			entry.count -= count
-			if entry.count <= 0:
+	var left := count
+	for i in range(items.size() - 1, -1, -1):
+		if items[i].item == item:
+			var take: int = mini(items[i].count, left)
+			items[i].count -= take
+			left -= take
+			if items[i].count <= 0:
 				items.remove_at(i)
-			inventory_updated.emit()
-			return true
-	return false
+			if left <= 0:
+				break
+	if left == count:
+		return false
+	inventory_updated.emit()
+	return true
 
 func get_item_count(item: Item) -> int:
+	var total := 0
 	for entry in items:
 		if entry.item == item:
-			return entry.count
-	return 0
+			total += entry.count
+	return total
 
 func clear():
 	items.clear()
 	inventory_updated.emit()
-func use_item(item: Item):
-	if not item:
+# Обёртка совместимости: находит запись по предмету и делегирует use_item_index
+func use_item(item: Item) -> void:
+	if item == null:
+		return
+	for i in range(items.size()):
+		if items[i].item == item:
+			use_item_index(i)
+			return
+
+func use_item_index(index: int) -> void:
+	if index < 0 or index >= items.size():
 		return
 	var now := Time.get_ticks_msec()
 	if now - _last_use_ms < USE_COOLDOWN_MS:
 		return
 	_last_use_ms = now
-	for i in range(items.size()):
-		var entry = items[i]
-		if entry.item == item:
-			# Находим игрока
-			var player = get_tree().get_first_node_in_group("player")
-			if not player:
-				print("Игрок не найден")
+	var entry = items[index]
+	var item: Item = entry.item
+	if item == null:
+		return
+	var i := index   # индекс найденной записи для remove_at (тело сохранено дословно, без цикла-поиска)
+	# Находим игрока
+	var player = get_tree().get_first_node_in_group("player")
+	if not player:
+		print("Игрок не найден")
+		return
+
+	# --- Воспроизводим звук (если есть) ---
+	if item.use_sound and audio_player:
+		audio_player.global_position = player.global_position
+		audio_player.stream = item.use_sound
+		audio_player.play()
+
+	# Выполняем действие
+	match item.id:
+		"health_potion":
+			if player.has_method("heal"):
+				player.heal(20)
+			else:
+				print("У игрока нет метода heal")
+		"mana_potion":
+			if player.has_method("add_mana"):
+				player.add_mana(20)
+			else:
+				print("У игрока нет метода add_mana")
+		"Better_Weapon":
+			if player.has_method("equip_weapon"):
+				player.equip_weapon(1)
+			else:
+				print("У игрока нет метода equip_weapon")
 				return
-
-			# --- Воспроизводим звук (если есть) ---
-			if item.use_sound and audio_player:
-				audio_player.global_position = player.global_position
-				audio_player.stream = item.use_sound
-				audio_player.play()
-
-			# Выполняем действие
-			match item.id:
-				"health_potion":
-					if player.has_method("heal"):
-						player.heal(20)
-					else:
-						print("У игрока нет метода heal")
-				"mana_potion":
-					if player.has_method("add_mana"):
-						player.add_mana(20)
-					else:
-						print("У игрока нет метода add_mana")
-				_:
-					print("Использование предмета ", item.name, " не реализовано")
-					return
-
-			# Уменьшаем количество
-			entry.count -= 1
-			if entry.count <= 0:
-				items.remove_at(i)
-			inventory_updated.emit()
+		_:
+			print("Использование предмета ", item.name, " не реализовано")
 			return
+
+	# Уменьшаем количество
+	entry.count -= 1
+	if entry.count <= 0:
+		items.remove_at(i)
+	inventory_updated.emit()

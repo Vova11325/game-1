@@ -2,6 +2,7 @@ extends Panel
 
 var current_item: Item = null
 var _is_using: bool = false
+var entry_index: int = -1   # индекс записи Inventory, по которой тапнули (для use_item_index)
 
 @onready var _scene_icon: TextureRect = $Icon
 @onready var count_label: Label = $Count
@@ -47,7 +48,8 @@ func _ready():
 	gui_input.connect(_on_gui_input)
 	resized.connect(queue_redraw)
 
-func setup(item: Item, count: int):
+func setup(item: Item, count: int, index: int = -1):
+	entry_index = index
 	current_item = item
 	_is_using = false
 	if item and item.icon:
@@ -74,4 +76,4 @@ func _handle_use():
 		return
 	_is_using = true
 	# Защита от повторного срабатывания — в Inventory (слот пересоздаётся при обновлении)
-	Inventory.use_item(current_item)
+	Inventory.use_item_index(entry_index)   # бьём ровно по той записи, что отображается в этом слоте
