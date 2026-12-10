@@ -4,6 +4,14 @@ signal inventory_updated
 
 var items: Array = []   # массив словарей { "item": Item, "count": int }
 const USE_COOLDOWN_MS := 200
+
+# Реестр предметов для сериализации по id (Resource не храним в сейве — только путь)
+const ITEM_PATHS := {
+	"health_potion": "res://Items/HealthPotion.tres",
+	"mana_potion": "res://Items/ManaPotion.tres",
+	"Better_Weapon": "res://Items/Better_Weapon.tres",
+}
+
 var _last_use_ms: int = 0
 var audio_player: AudioStreamPlayer2D
 func _ready():
@@ -58,6 +66,29 @@ func get_item_count(item: Item) -> int:
 func clear():
 	items.clear()
 	inventory_updated.emit()
+
+# ------------------------------------------------------------
+# Сериализация инвентаря для сейва (Resource → по id)
+# ------------------------------------------------------------
+func to_entries() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for e in items:
+		if e.item != null:
+			out.append({"id": e.item.id, "count": e.count})
+	return out
+
+func load_entries(entries: Array) -> void:
+	items.clear()
+	for d in entries:
+		var id := str(d.get("id", ""))
+		var count := int(d.get("count", 0))
+		if count <= 0 or not ITEM_PATHS.has(id):
+			continue
+		var res = load(ITEM_PATHS[id])
+		if res:
+			add_item(res, count)
+	inventory_updated.emit()
+
 # Обёртка совместимости: находит запись по предмету и делегирует use_item_index
 func use_item(item: Item) -> void:
 	if item == null:

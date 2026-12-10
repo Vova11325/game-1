@@ -151,13 +151,19 @@ func _ready():
 	respawn_timer.timeout.connect(_respawn_player)
 	add_child(respawn_timer)
 	
-	# Стартовый инвентарь (если нужно)
-	var health_potion = load("res://Items/HealthPotion.tres")
-	var mana_potion = load("res://Items/ManaPotion.tres")
-	if health_potion:
-		Inventory.add_item(health_potion, 2)
-	if mana_potion:
-		Inventory.add_item(mana_potion, 2)
+	# Стартовый инвентарь: загружаем из сейва, если данные есть; иначе выдаём зелья по умолчанию.
+	if data:
+		Inventory.load_entries(data.inventory)   # в v3-сейве inventory может отсутствовать → load_entries обработает пустой массив как clear()
+	else:
+		# Нет данных персонажа — чистый старт с дефолтными зельями.
+		Inventory.clear()
+		var hp = load("res://Items/HealthPotion.tres")
+		var mp = load("res://Items/ManaPotion.tres")
+		if hp: Inventory.add_item(hp, 2)
+		if mp: Inventory.add_item(mp, 2)
+
+	# ПОСЛЕ загрузки подключаем сохранение (именно после блока, чтобы стартовая загрузка не писала на диск).
+	Inventory.inventory_updated.connect(_save_progress)
 
 # ------------------------------------------------------------
 # Пересчёт итогового урона
@@ -389,6 +395,7 @@ func sync_to_data() -> void:
 	data.max_mana = max_mana
 	data.weapon_damage = weapon_damage
 	data.armor = armor
+	data.inventory = Inventory.to_entries()   # v3: сериализуем текущий инвентарь при каждой синхронизации
 
 func _save_progress() -> void:
 	sync_to_data()
