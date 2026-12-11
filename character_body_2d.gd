@@ -5,6 +5,7 @@ extends CharacterBody2D
 # ------------------------------------------------------------
 const SPEED = 100.0
 const JUMP_VELOCITY = -200.0
+const MAX_DODGE_CHANCE := 75
 
 # ------------------------------------------------------------
 # Ссылки на узлы
@@ -81,9 +82,17 @@ var enemies_in_range: Array = []
 var attack_timer: Timer
 
 # ------------------------------------------------------------
+# Базовые слои коллизий (запоминаются в _ready для корректного респавна)
+# ------------------------------------------------------------
+var _base_collision_layer: int = 0
+var _base_collision_mask: int = 0
+
+# ------------------------------------------------------------
 # _ready()
 # ------------------------------------------------------------
 func _ready():
+	_base_collision_layer = collision_layer
+	_base_collision_mask = collision_mask
 	# Загружаем данные персонажа
 	var data = GameManager.get_current_player()
 	if data:
@@ -151,13 +160,19 @@ func _ready():
 	respawn_timer.timeout.connect(_respawn_player)
 	add_child(respawn_timer)
 	
-	# Стартовый инвентарь (если нужно)
-	var health_potion = load("res://Items/HealthPotion.tres")
-	var mana_potion = load("res://Items/ManaPotion.tres")
-	if health_potion:
-		Inventory.add_item(health_potion, 2)
-	if mana_potion:
-		Inventory.add_item(mana_potion, 2)
+	# Стартовый инвентарь: загружаем из сейва, если данные есть; иначе выдаём зелья по умолчанию.
+	if data:
+		Inventory.load_entries(data.inventory)   # в v3-сейве inventory может отсутствовать → load_entries обработает пустой массив как clear()
+	else:
+		# Нет данных персонажа — чистый старт с дефолтными зельями.
+		Inventory.clear()
+		var hp = load("res://Items/HealthPotion.tres")
+		var mp = load("res://Items/ManaPotion.tres")
+		if hp: Inventory.add_item(hp, 2)
+		if mp: Inventory.add_item(mp, 2)
+
+	# ПОСЛЕ загрузки подключаем сохранение (именно после блока, чтобы стартовая загрузка не писала на диск).
+	Inventory.inventory_updated.connect(_save_progress)
 
 # ------------------------------------------------------------
 # Пересчёт итогового урона
@@ -165,6 +180,10 @@ func _ready():
 func _update_attack_damage():
 	attack_damage = strength + weapon_damage
 	UIManager._update_stats_panel()
+
+# Шанс уклонения (кап MAX_DODGE_CHANCE, чтобы ловкость >100 не делала игрока неуязвимым)
+func get_dodge_chance() -> int:
+	return mini(agility, MAX_DODGE_CHANCE)
 
 # ------------------------------------------------------------
 # _physics_process()
@@ -273,7 +292,7 @@ func _on_attack_timer_timeout():
 func take_damage(amount: int, attacker: Node = null) -> void:
 	if current_health <= 0:
 		return
-	if randf() * 100 < agility:
+	if randf() * 100 < get_dodge_chance():
 		show_floating_text_dodge()
 		print("Уворот! (Ловкость ", agility, "%)")
 		return
@@ -389,6 +408,7 @@ func sync_to_data() -> void:
 	data.max_mana = max_mana
 	data.weapon_damage = weapon_damage
 	data.armor = armor
+	data.inventory = Inventory.to_entries()   # v3: сериализуем текущий инвентарь при каждой синхронизации
 
 func _save_progress() -> void:
 	sync_to_data()
@@ -432,6 +452,15 @@ func add_gold(amount: int) -> void:
 	_save_progress()
 
 # ------------------------------------------------------------
+# Экипировка оружия (с сохранением)
+# ------------------------------------------------------------
+func equip_weapon(bonus: int) -> void:
+	weapon_damage += bonus
+	_update_attack_damage()
+	UIManager._update_stats_panel()
+	_save_progress()
+
+# ------------------------------------------------------------
 # Добавление предмета в инвентарь
 # ------------------------------------------------------------
 func add_item(item: Item, count: int = 1) -> bool:
@@ -465,8 +494,8 @@ func _respawn_player():
 	set_process(true)
 	set_physics_process(true)
 	show()
-	collision_layer = 1
-	collision_mask = 1
+	collision_layer = _base_collision_layer
+	collision_mask = _base_collision_mask
 	if has_node("AttackArea"):
 		$AttackArea.monitoring = true
 		$AttackArea.monitorable = true

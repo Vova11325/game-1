@@ -20,3 +20,8 @@ extends Resource
 @export var max_mana: int = 50
 @export var weapon_damage: int = 1
 @export var armor: int = 1
+
+# ------------------------------------------------------------
+# Инвентарь (сериализуемые записи {id, count})
+# ------------------------------------------------------------
+@export var inventory: Array[Dictionary] = []

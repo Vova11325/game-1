@@ -5,7 +5,7 @@ extends Node
 # ------------------------------------------------------------
 const SAVE_DIR := "user://saves/"
 const SAVE_FILE := "players.save"
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 
 # Флаг: предыдущая загрузка сейва завершилась ошибкой
 var _last_load_failed := false
@@ -183,6 +183,7 @@ func _serialize(player: PlayerData) -> Dictionary:
 		"max_mana": player.max_mana,
 		"weapon_damage": player.weapon_damage,
 		"armor": player.armor,
+		"inventory": player.inventory,   # v3: сериализуемые записи инвентаря {id, count}
 	}
 
 # ------------------------------------------------------------
@@ -206,6 +207,19 @@ func _deserialize(data: Dictionary) -> PlayerData:
 	player.max_mana = int(data.get("max_mana", 50))
 	player.weapon_damage = int(data.get("weapon_damage", 1))
 	player.armor = int(data.get("armor", 1))
+
+	var inv: Array[Dictionary] = []
+	if data.has("inventory"):
+		var inv_raw = data.get("inventory")
+		if inv_raw is Array:
+			for e in inv_raw:
+				if e is Dictionary:
+					inv.append(e)
+	else:
+		# Миграция сейва v2: стартовые зелья
+		inv.append({"id": "health_potion", "count": 2})
+		inv.append({"id": "mana_potion", "count": 2})
+	player.inventory = inv
 	return player
 
 # ------------------------------------------------------------

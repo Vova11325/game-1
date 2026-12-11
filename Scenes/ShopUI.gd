@@ -7,6 +7,7 @@ extends Control
 var grid: GridContainer
 var close_button: BaseButton
 var gold_label: Label
+var background: Control = null
 var current_player: Node2D = null
 var shop_items: Array = []
 
@@ -24,11 +25,15 @@ func _ready():
 		bg.stretch_mode = TextureRect.STRETCH_SCALE
 		add_child(bg)
 		move_child(bg, 0)   # на задний план
+		background = bg
 	else:
-		# Если текстура не задана – тёмный полупрозрачный фон
-		var style = StyleBoxFlat.new()
-		style.bg_color = Color(0.1, 0.1, 0.1, 0.8)
-		add_theme_stylebox_override("panel", style)
+		# Control не имеет stylebox "panel" — рисуем фон ColorRect'ом
+		var rect = ColorRect.new()
+		rect.color = Color(0.1, 0.1, 0.1, 0.8)
+		rect.position = Vector2.ZERO
+		add_child(rect)
+		move_child(rect, 0)
+		background = rect
 	
 	# --- Кнопка закрытия ---
 	var btn = $CloseButton
@@ -57,6 +62,18 @@ func _ready():
 			close_button.expand_icon = true
 		close_button.pressed.connect(_on_close_pressed)
 
+	resized.connect(_update_layout)
+	_update_layout()
+
+# ------------------------------------------------------------
+# Пересчёт раскладки при изменении размера окна
+# ------------------------------------------------------------
+func _update_layout() -> void:
+	if background:
+		background.size = size
+	if close_button:
+		close_button.position = Vector2(size.x - 70, 10)
+
 func setup_shop(items: Array, player: Node2D):
 	shop_items = items
 	current_player = player
@@ -65,10 +82,14 @@ func setup_shop(items: Array, player: Node2D):
 func _update_ui():
 	if not current_player:
 		return
+	if grid == null:
+		push_error("ShopUI: узлы не готовы — setup_shop() вызван до входа в дерево")
+		return
 	if gold_label:
 		gold_label.text = "Gold: " + str(current_player.gold)
 	
 	for child in grid.get_children():
+		grid.remove_child(child)
 		child.queue_free()
 	
 	for item_data in shop_items:

@@ -34,7 +34,8 @@ func _ready():
 		if not canvas_layer:
 			canvas_layer = CanvasLayer.new()
 			canvas_layer.name = "UI"
-			get_tree().current_scene.add_child(canvas_layer)
+			canvas_layer.layer = 10
+			get_tree().current_scene.add_child.call_deferred(canvas_layer)
 		canvas_layer.add_child(shop_ui)
 		shop_ui.visible = false
 
@@ -52,7 +53,7 @@ func _on_body_exited(body):
 		if shop_ui and shop_ui.visible:
 			shop_ui.visible = false
 
-func _on_area_input_event(viewport, event, shape_idx):
+func _on_area_input_event(_viewport, event, _shape_idx):
 	if event is InputEventScreenTouch and event.pressed:
 		if player_in_range:
 			_open_shop()

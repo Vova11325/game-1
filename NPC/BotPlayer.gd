@@ -116,9 +116,17 @@ const RANDOM_NAMES = [
 ]
 
 # ------------------------------------------------------------
+# Базовые слои коллизий (запоминаются в _ready для корректного респавна)
+# ------------------------------------------------------------
+var _base_collision_layer: int = 0
+var _base_collision_mask: int = 0
+
+# ------------------------------------------------------------
 # _ready()
 # ------------------------------------------------------------
 func _ready():
+	_base_collision_layer = collision_layer
+	_base_collision_mask = collision_mask
 	if bot_name == "":
 		bot_name = RANDOM_NAMES[randi() % RANDOM_NAMES.size()]
 	if sprites.size() > 0:
@@ -238,17 +246,8 @@ func _physics_process(delta):
 					velocity.x = dir.x * speed * 0.5
 	
 	move_and_slide()
-	
-	var can_jump = true
+
 	if is_on_floor():
-		for i in range(get_slide_collision_count()):
-			var collision = get_slide_collision(i)
-			var normal = collision.get_normal()
-			if normal.y < -0.5:
-				can_jump = false
-				break
-	
-	if is_on_floor() and can_jump:
 		for i in range(get_slide_collision_count()):
 			var collision = get_slide_collision(i)
 			var normal = collision.get_normal()
@@ -618,9 +617,9 @@ func _respawn():
 	set_physics_process(true)
 	set_process(true)
 	show()
-	collision_layer = 2
-	collision_mask = 1
-	
+	collision_layer = _base_collision_layer
+	collision_mask = _base_collision_mask
+
 	# Включаем зону атаки
 	if has_node("AttackArea"):
 		$AttackArea.monitoring = true

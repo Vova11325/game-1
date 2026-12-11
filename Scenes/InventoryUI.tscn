@@ -9,18 +9,3 @@ offset_right = 64.0
 offset_bottom = 64.0
 script = ExtResource("1_lm8dl")
 panel_background = ExtResource("2_2xnty")
-
-[node name="GridContainer" type="GridContainer" parent="." unique_id=282775529]
-layout_mode = 0
-offset_left = 1.0
-offset_right = 104.0
-offset_bottom = 51.0
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1272217706]
-layout_mode = 0
-offset_left = -5.0
-offset_top = -35.0
-offset_right = 383.0
-offset_bottom = 309.0
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_2xnty")
